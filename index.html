@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="referrer" content="no-referrer"><meta name="theme-color" content="#251c44">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' blob: data:; media-src 'self' blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>PDP | Scanner Pickup</title><link rel="stylesheet" href="style.css"><script defer src="decoder.js"></script><script defer src="scanner.js"></script>
+</head>
+<body>
+<header><div class="brand"><span>PDP</span><div><strong>PT Pabrik Dua Panda</strong><small>Online Logistics</small></div></div><span class="pill" id="connection">Mode mandiri</span></header>
+<main>
+<section class="intro"><h1>Scan Pickup</h1><p id="context">Scan AWB dengan kamera HP, lalu salin daftar ke dashboard.</p></section>
+<section class="card">
+<div class="count"><div><small>Barcode terkumpul</small><strong id="count">0</strong></div><div class="count-side"><span id="mode">Belum terhubung</span><small>Belum disimpan ke Sheets</small></div></div>
+<div id="view" class="view"><video id="video" playsinline muted autoplay></video><div id="placeholder"><span>▣</span><p>Kamera belum aktif</p></div><div class="guide" aria-hidden="true"></div></div>
+<div class="actions"><button class="primary" id="start">Aktifkan kamera</button><button id="torch" hidden>Senter</button><label class="button file">Foto barcode<input id="photo" type="file" accept="image/*" capture="environment"></label></div>
+<div class="status" id="status" role="status" aria-live="polite">Aktifkan kamera untuk memulai. Arahkan ke barcode AWB.</div>
+<div class="last"><small>Barcode terakhir</small><strong id="last">—</strong></div>
+<form id="manual"><label for="manualInput">Input manual / scanner Bluetooth</label><div class="inline"><input id="manualInput" placeholder="No. resi / pesanan" autocomplete="off" autocapitalize="characters" maxlength="100"><button type="submit">Tambah</button></div></form>
+</section>
+<section class="card"><div class="sectionhead"><h2>Daftar barcode</h2><button id="clear" class="small">Kosongkan</button></div><ul id="list"></ul><p id="empty" class="muted">Belum ada barcode yang discan.</p></section>
+<section class="card"><h2>Kirim hasil scan</h2><p class="muted">Validasi paket, ekspedisi, dan status pickup dilakukan di dashboard Apps Script. Data belum menjadi transaksi sampai dikonfirmasi di dashboard.</p>
+<button id="send" class="primary full" disabled>Kirim ke dashboard</button>
+<div class="actions"><button id="copy">Salin daftar</button><button id="back">Kembali ke dashboard</button></div>
+<details><summary>Salin manual jika koneksi antartab gagal</summary><textarea id="export" rows="5" readonly placeholder="Daftar AWB akan tampil di sini"></textarea></details>
+</section>
+</main>
+</body></html>
